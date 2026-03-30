@@ -1,38 +1,5 @@
 const Product = require('../models/Product')
 
-/* ================= CREATE ================= */
-
-// const createProduct = async (req, res) => {
-//   try {
-//     const {
-//       name,
-//       description,
-//       category,
-//       price,
-//       images,
-//       variants,
-//       featured
-//     } = req.body
-
-//     const product = await Product.create({
-//       name,
-//       description,
-//       category,
-//       price: Number(price) || 0,
-//       images: images || [],
-//       variants: variants || [],
-//       featured: featured || false
-//     })
-
-//     res.status(201).json(product)
-
-//   } catch (error) {
-//     console.error(error)
-//     res.status(500).json({ message: 'Server Error' })
-//   }
-// }
-
-
 const createProduct = async (req, res) => {
   try {
     const product = await Product.create({
@@ -62,25 +29,6 @@ const getProducts = async (req, res) => {
     res.status(500).json({ message: 'Server Error' })
   }
 }
-
-/* ================= GET ONE ================= */
-
-// const getSingleProduct = async (req, res) => {
-//   try {
-//     const product = await Product.findOne({ slug: req.params.slug })
-
-//     if (!product) {
-//       return res.status(404).json({ message: 'Product not found' })
-//     }
-
-//     res.json(product)
-//   } catch (error) {
-//     res.status(500).json({ message: 'Server Error' })
-//   }
-// }
-
-
-
 
 const getSingleProduct = async (req, res) => {
   try {
@@ -129,27 +77,6 @@ const getSingleProduct = async (req, res) => {
     res.status(500).json({ message: 'Server Error' })
   }
 }
-
-/* ================= UPDATE ================= */
-
-// const updateProduct = async (req, res) => {
-//   try {
-//     const product = await Product.findById(req.params.id)
-
-//     if (!product) {
-//       return res.status(404).json({ message: 'Product not found' })
-//     }
-
-//     Object.assign(product, req.body)
-//     await product.save()
-
-//     res.json(product)
-//   } catch (error) {
-//     res.status(500).json({ message: 'Server Error' })
-//   }
-// }
-
-
 
 const updateProduct = async (req, res) => {
   try {
